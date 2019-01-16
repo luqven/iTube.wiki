@@ -40,7 +40,6 @@
 + index on `[:video_id, :user_id], unique: true`
 + index on `:user_id, unique: true`
 
-// We don't need a separate index for `video_id` because the first index adds it for us.
 
 ## `channels`
 | column name       | data type | details                        |
