@@ -12,6 +12,9 @@
 
 + index on `username, unique: true`
 + index on `session_token, unique: true`
++ users will have many videos
++ users will have one channel
++ users will have many followed_channels
   
 ## `videos`
 | column name          | data type | details                        |
@@ -24,6 +27,9 @@
 
 + `author_id` references `users`
 + index on `author_id`
++ videos will belong to one user
++ videos will belong to one channel
++ videos will have many likes
   
 ## `likes`
 | column name       | data type | details                        |
@@ -38,6 +44,8 @@
 + `video_id` references `videos`
 + index on `[:video_id, :user_id], unique: true`
 + index on `:user_id, unique: true`
++ likes will belong to one user
++ likes will belong to one video
 
 
 ## `channels`
@@ -51,3 +59,6 @@
 
 + `user_id` references `users`  
 + index on `:user_id, unique: true`
++ will belong to one user
++ will have many videos
++ will have many followers
