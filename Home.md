@@ -1,5 +1,5 @@
 
-# Fullstack Project Proposal
+## Fullstack Project Proposal
 
 ### VideoHub - *A YouTube Clone*
 ##### MVP Targets
