@@ -15,7 +15,7 @@
 + index on `session_token, unique: true`
 + users will have many videos
 + users will have one channel
-+ users will have many followed_channels
++ users will have many subscriptions
   
 ## `videos`
 | column name          | data type | details                        |
