@@ -15,7 +15,6 @@
 + index on `session_token, unique: true`
 + users will have many videos
 + users will have one channel
-+ users will have many subscriptions
   
 ## `videos`
 | column name          | data type | details                        |
@@ -96,16 +95,3 @@
 + will belong to one `user`
 + will belong to one `video`
 + will have many `likes`
-
-## `subscriptions`
-| column name       | data type | details                        |
-|:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, primary key          |             
-| `user_id`         | integer   | not null, indexed, foreign key |
-| `created_at`      | datetime  | not null                       |
-| `updated_at`      | datetime  | not null                       |
-
-+ `user_id` references `users`  
-+ index on `:user_id, unique: true`
-+ will belong to one `user`
-+ will have many many `channels`
