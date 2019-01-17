@@ -21,6 +21,7 @@
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
+| `title`              | string    | not null                       |
 | `description`        | string    | not null                       |
 | `user_id`            | integer   | not null, indexed, foreign key |
 | `channel_id`         | integer   | not null, indexed, foreign key |
@@ -29,9 +30,9 @@
 
 + `user_id` references `users`
 + index on `user_id`
-+ videos will belong to one user
-+ videos will belong to one channel
-+ videos will have many likes
++ `videos` will belong to one `user`
++ `videos` will belong to one `channel`
++ `videos` will have many `likes`
   
 ## `likes`
 | column name       | data type | details                        |
@@ -46,8 +47,22 @@
 + `video_id` references `videos`
 + index on `[:video_id, :user_id], unique: true`
 + index on `:user_id, unique: true`
-+ likes will belong to one user
-+ likes will belong to one video
++ `likes` will belong to one `user`
++ `likes` will belong to one `video`
+
+## `counts`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `like_id`         | integer   | not null, indexed, foreign key |
+| `video_id`        | integer   | not null, indexed, foreign key |             
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
+
++ `like_id` references `likes`  
++ `video_id` references `videos`
++ `index on `:video_id, unique: true`
++ `likes will belong to one video`
 
 
 ## `channels`
@@ -61,9 +76,9 @@
 
 + `user_id` references `users`  
 + index on `:user_id, unique: true`
-+ will belong to one user
-+ will have many videos
-+ will have many followers
++ will belong to one `user`
++ will have many `videos`
++ will have many `followers`
 
 ## `comments`
 | column name       | data type | details                        |
@@ -77,20 +92,19 @@
 
 + `user_id` references `users`  
 + index on `:user_id, unique: true`
-+ will belong to one user
-+ will belong to one video
-+ will have many likes
++ will belong to one `user`
++ will belong to one `video`
++ will have many `likes`
 
 ## `subscriptions`
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, primary key          |
-| `channel_id       | text      | not null, indexed, foreign key |             
+| `id`              | integer   | not null, primary key          |             
 | `user_id`         | integer   | not null, indexed, foreign key |
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
 + `user_id` references `users`  
 + index on `:user_id, unique: true`
-+ will belong to one user
-+ will belong to many channels
++ will belong to one `user`
++ will have many many `channels`
