@@ -61,7 +61,7 @@
 
 + `like_id` references `likes`  
 + `video_id` references `videos`
-+ `index on `:video_id, unique: true`
++ index on `:video_id, unique: true`
 + `likes will belong to one video`
 
 
