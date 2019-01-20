@@ -68,14 +68,14 @@
         id: 1,
         name: "The Red Dead Player",
         video_ids: [2, 3],
-        subscribed_user_ids: [25],
+        subscribed_users: [1],
         
       },
       2: {
         id: 2,
         name: "First of firsts",
         video_ids: [1, 4],
-        subscribed_user_ids: [11],
+        subscribed_users: [1],
         
       },
     },
