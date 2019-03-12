@@ -1,7 +1,5 @@
-
-## Fullstack Project Proposal
 ### iTube
-##### A YouTube Clone*
+##### A YouTube Inspired React-Redux Single-Page App*
 
 * [Backend Routes](https://github.com/luqven/iTube/wiki/Backend-Routes)
 * [DB Schema](https://github.com/luqven/Fullstack_Project/wiki/Database-Schema)
